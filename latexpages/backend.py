@@ -139,7 +139,7 @@ class Npages(object):
         for subcls in cls.__subclasses__():
             try:
                 subprocess.check_call(subcls.check_cmd,
-                                      startupinfo=get_startupinfo())
+                                      startupinfo=STARTUPINFO)
             except OSError as e:
                 if e.errno == errno.ENOENT:
                     tried.append(subcls.check_cmd)
