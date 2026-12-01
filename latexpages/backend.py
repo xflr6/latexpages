@@ -128,7 +128,7 @@ class Npages(object):
 
     check_cmd: Sequence[str]
     make_cmd: Callable[[str], Sequence[str]]
-    result_pattern: str
+    result_pattern: bytes
 
     _cache = None
 
@@ -161,7 +161,7 @@ class Npages(object):
         return result
 
     def __init__(self) -> None:
-        self.pattern = re.compile(self.result_pattern, re.MULTILINE)
+        self.pattern = re.compile(self.result_pattern, re.MULTILINE | re.ASCII)
 
     def __call__(self, filename) -> int:
         """Return the number of pages of a PDF by asking pdfinfo/pdftk."""
@@ -169,8 +169,7 @@ class Npages(object):
         try:
             result = subprocess.check_output(cmd,
                                              stderr=subprocess.STDOUT,
-                                             startupinfo=get_startupinfo(),
-                                             universal_newlines=True)
+                                             startupinfo=get_startupinfo())
         except OSError as e:
             if e.errno == errno.ENOENT:
                 raise RuntimeError(f'failed to execute {cmd!r}, '
@@ -189,11 +188,11 @@ class PDFInfo(Npages):
 
     check_cmd = ['pdfinfo', '-v']
     make_cmd = staticmethod(lambda filename: ['pdfinfo', filename])
-    result_pattern = r'^Pages: +(\d+)'
+    result_pattern = br'^Pages: +(\d+)'
 
 
 class PDFTk(Npages):
 
     check_cmd = ['pdftk', '--version']
     make_cmd = staticmethod(lambda filename: ['pdftk', filename, 'dump_data'])
-    result_pattern = r'^NumberOfPages: (\d+)'
+    result_pattern = br'^NumberOfPages: (\d+)'
