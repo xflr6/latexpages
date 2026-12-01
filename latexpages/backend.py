@@ -15,24 +15,19 @@ __all__ = ['compile', 'Npages']
 
 PLATFORM = platform.system().lower()
 
+STARTUPINFO = None
+
+# avoid platform.system() to work around https://github.com/python/mypy/issues/8166
+if sys.platform == 'win32' or sys.platform == 'cygwin' or sys.platform == 'msys':  # pragma: no cover  # noqa: E501
+    # subprocess.STARTUPINFO instance hiding the console window
+    STARTUPINFO = subprocess.STARTUPINFO()
+    STARTUPINFO.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+    STARTUPINFO.wShowWindow = subprocess.SW_HIDE
+
 OPTS = {'latexmk': ['-silent'],
         'texify': ['--batch', '--verbose', '--quiet'],
         'dvvips': ['-q'],
         'ps2pdf': []}
-
-
-# avoid platform.system() to work around https://github.com/python/mypy/issues/8166
-if sys.platform == 'win32' or sys.platform == 'cygwin' or sys.platform == 'msys':  # pragma: no cover  # noqa: E501
-    def get_startupinfo():
-        """Return subprocess.STARTUPINFO instance hiding the console window."""
-        startupinfo = subprocess.STARTUPINFO()
-        startupinfo.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-        startupinfo.wShowWindow = subprocess.SW_HIDE
-        return startupinfo
-else:
-    def get_startupinfo():
-        """Return None for startupinfo argument of ``subprocess.Popen``."""
-        return None
 
 
 def compile(filename, *,
@@ -72,7 +67,7 @@ def latexmk_compile(filename, *,
 
     with tools.chdir(compile_dir):
         try:
-            subprocess.call(cmd, startupinfo=get_startupinfo())
+            subprocess.call(cmd, startupinfo=STARTUPINFO)
         except OSError as e:
             if e.errno == errno.ENOENT:
                 raise RuntimeError(f'failed to execute {latexmk!r}, '
@@ -97,9 +92,10 @@ def texify_compile(filename, *,
         cmd.append('--run-viewer')
     cmd.append(filename)
 
+    kwargs = {'startupinfo': STARTUPINFO}
     with tools.chdir(compile_dir):
         try:
-            subprocess.call(cmd, startupinfo=get_startupinfo())
+            subprocess.call(cmd, **kwargs)
         except OSError as e:
             if e.errno == errno.ENOENT:
                 raise RuntimeError(f'failed to execute {texify!r}, '
@@ -111,11 +107,11 @@ def texify_compile(filename, *,
         if dvips:
             dvips_cmd = ['dvips', '-P', 'pdf'] + options['dvips']
             dvips_cmd.append(tools.swapext(filename, 'dvi'))
-            subprocess.call(dvips_cmd, startupinfo=get_startupinfo())
+            subprocess.call(dvips_cmd, **kwargs)
 
             ps2pdf_cmd = ['ps2pdf'] + options['ps2pdf']
             ps2pdf_cmd.append(tools.swapext(filename, 'ps'))
-            subprocess.call(ps2pdf_cmd, startupinfo=get_startupinfo())
+            subprocess.call(ps2pdf_cmd, **kwargs)
 
 
 @operator.call
@@ -154,7 +150,7 @@ class Npages(object):
             else:
                 break
         else:
-            tried_msg = ' and '.join(repr(check_cmd) for check_cmd in tried)
+            tried_msg = ' and '.join(map(repr, tried))
             raise RuntimeError(f'failed to execute {tried_msg}, '
                                'make sure the pdfinfo or pdftk executable '
                                'is on your systems\' path')
@@ -163,7 +159,8 @@ class Npages(object):
         return result
 
     def __init__(self) -> None:
-        self.pattern = re.compile(self.result_pattern, re.MULTILINE | re.ASCII)
+        self.pattern = re.compile(self.result_pattern,
+                                  flags=re.MULTILINE | re.ASCII)
 
     def __call__(self, filename) -> int:
         """Return the number of pages of a PDF by asking pdfinfo/pdftk."""
@@ -171,7 +168,7 @@ class Npages(object):
         try:
             result = subprocess.check_output(cmd,
                                              stderr=subprocess.STDOUT,
-                                             startupinfo=get_startupinfo())
+                                             startupinfo=STARTUPINFO)
         except OSError as e:
             if e.errno == errno.ENOENT:
                 raise RuntimeError(f'failed to execute {cmd!r}, '
