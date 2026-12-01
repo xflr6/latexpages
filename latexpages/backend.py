@@ -59,18 +59,18 @@ def latexmk_compile(filename, *,
     if options is None:
         options = OPTS
 
-    latexmk = ['latexmk'] + options['latexmk']
+    cmd = ['latexmk'] + options['latexmk']
     if dvips:
-        latexmk += ['-dvi', '-ps', '-pdfps']
+        cmd += ['-dvi', '-ps', '-pdfps']
     else:
-        latexmk.append('-pdf')
+        cmd.append('-pdf')
     if view:
-        latexmk.append('-pv')
-    latexmk.append(filename)
+        cmd.append('-pv')
+    cmd.append(filename)
 
     with tools.chdir(compile_dir):
         try:
-            subprocess.call(latexmk, startupinfo=get_startupinfo())
+            subprocess.call(cmd, startupinfo=get_startupinfo())
         except OSError as e:
             if e.errno == errno.ENOENT:
                 raise RuntimeError(f'failed to execute {latexmk!r}, '
@@ -88,16 +88,16 @@ def texify_compile(filename, *,
     if options is None:
         options = OPTS
 
-    texify = ['texify'] + options['texify']
+    cmd = ['texify'] + options['texify']
     if not dvips:
-        texify.append('--pdf')
+        cmd.append('--pdf')
     if view:
-        texify.append('--run-viewer')
-    texify.append(filename)
+        cmd.append('--run-viewer')
+    cmd.append(filename)
 
     with tools.chdir(compile_dir):
         try:
-            subprocess.call(texify, startupinfo=get_startupinfo())
+            subprocess.call(cmd, startupinfo=get_startupinfo())
         except OSError as e:
             if e.errno == errno.ENOENT:
                 raise RuntimeError(f'failed to execute {texify!r}, '
@@ -107,13 +107,13 @@ def texify_compile(filename, *,
                 raise
 
         if dvips:
-            dvips = ['dvips', '-P', 'pdf'] + options['dvips']
-            dvips.append(tools.swapext(filename, 'dvi'))
-            subprocess.call(dvips, startupinfo=get_startupinfo())
+            dvips_cmd = ['dvips', '-P', 'pdf'] + options['dvips']
+            dvips_cmd.append(tools.swapext(filename, 'dvi'))
+            subprocess.call(dvips_cmd, startupinfo=get_startupinfo())
 
-            ps2pdf = ['ps2pdf'] + options['ps2pdf']
-            ps2pdf.append(tools.swapext(filename, 'ps'))
-            subprocess.call(ps2pdf, startupinfo=get_startupinfo())
+            ps2pdf_cmd = ['ps2pdf'] + options['ps2pdf']
+            ps2pdf_cmd.append(tools.swapext(filename, 'ps'))
+            subprocess.call(ps2pdf_cmd, startupinfo=get_startupinfo())
 
 
 @operator.call
