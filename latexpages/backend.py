@@ -31,7 +31,10 @@ OPTS = {'latexmk': ['-silent'],
 
 
 def compile(filename, *,
-            dvips=False, view=False, engine=None, options=None) -> None:
+            dvips: bool = False,
+            view: bool = False,
+            engine: str | None = None,
+            options=None) -> None:
     """Compile LaTeX file to PDF using either latexmk.pl or texify.exe."""
     compile_funcs = {'latexmk': latexmk_compile,
                      'texify': texify_compile,
@@ -44,12 +47,16 @@ def compile(filename, *,
 
 
 def no_compile(filename, *,
-               dvips=False, view=False, options=None) -> None:
+               dvips: bool = False,
+               view: bool = False,
+               options=None) -> None:
     raise NotImplementedError('platform not supported')
 
 
 def latexmk_compile(filename, *,
-                    dvips=False, view=False, options=None) -> None:
+                    dvips: bool = False,
+                    view: bool = False,
+                    options=None) -> None:
     """Compile LaTeX file with the latexmk perl script."""
     (compile_dir, filename) = os.path.split(filename)
 
@@ -78,7 +85,9 @@ def latexmk_compile(filename, *,
 
 
 def texify_compile(filename, *,
-                   dvips=False, view=False, options=None) -> None:
+                   dvips: bool = False,
+                   view: bool = False,
+                   options=None) -> None:
     """Compile LaTeX file using MikTeX's texify utility."""
     (compile_dir, filename) = os.path.split(filename)
 
@@ -115,14 +124,14 @@ def texify_compile(filename, *,
 
 
 @operator.call
-def default_compile(platform=PLATFORM):
+def default_compile(platform: str = PLATFORM):
     compile_funcs = {'darwin': latexmk_compile,
                      'linux': latexmk_compile,
                      'windows': texify_compile}
     return compile_funcs.get(platform, no_compile)
 
 
-class Npages(object):
+class Npages:
 
     check_cmd: Sequence[str]
     make_cmd: Callable[[str], Sequence[str]]

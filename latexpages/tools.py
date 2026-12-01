@@ -29,7 +29,6 @@ def swapext(filename: str, extension: str, *, delimiter: str = '.') -> str:
 def current_path(*names: os.PathLike[str] | str) -> str:
     """Return the path to names relative to the current module."""
     depth = 0 if __name__ == '__main__' else 1
-
     frame = sys._getframe(depth)
 
     try:
@@ -39,7 +38,6 @@ def current_path(*names: os.PathLike[str] | str) -> str:
 
     if names:
         path = os.path.join(path, *names)
-
     return os.path.realpath(path)
 
 
@@ -77,21 +75,21 @@ def ignore_sigint() -> None:
 class NullPool(object):
     """No-subprocess replacement for multiprocessing.Pool."""
 
-    def __init__(self, processes=None, initializer=None):
+    def __init__(self, processes: int | None = None, initializer=None):
         if processes not in (1, None):
             raise ValueError(f'{self} with {processes=}')
         assert initializer in (ignore_sigint, None)
 
-    def map(self, func, iterable, *, chunksize=None):
+    def map(self, func, iterable, *, chunksize: int | None = None):
         if chunksize not in (1, None):
             raise ValueError(f'{self}.map() with {chunksize=}')
         return list(map(func, iterable))
 
-    def terminate(self):
+    def terminate(self) -> None:
         pass
 
-    def close(self):
+    def close(self) -> None:
         pass
 
-    def join(self):
+    def join(self) -> None:
         pass

@@ -11,7 +11,7 @@ from . import tools
 __all__ = ['Source']
 
 
-class Template(object):
+class Template:
     """Skeleton for the combining pdfpages document."""
 
     _filename = tools.current_path('template.tex')
@@ -31,7 +31,7 @@ class Template(object):
         return self._template.safe_substitute(context)
 
 
-class Document(object):
+class Document:
     r"""Document body with \includepdfmerge commands."""
 
     _frontmatter: Sequence[str]

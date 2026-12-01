@@ -13,7 +13,10 @@ __all__ = ['make']
 
 
 def make(config, *,
-         processes=None, engine=None, cleanup=True, only=None) -> None:
+         processes: int | None = None,
+         engine: str | None = None,
+         cleanup: bool = True,
+         only=None) -> None:
     """Compile parts, copy, and combine as instructed in config file."""
     job = jobs.Job(config, processes=processes, engine=engine, cleanup=cleanup)
 
@@ -45,7 +48,7 @@ def compile_part(args) -> None:
                         options=job.compile_opts)
 
 
-def copy_parts(job) -> None:
+def copy_parts(job: jobs.Job) -> None:
     """Copy part PDFs to the output directory."""
     with tools.chdir(job.config_dir):
         if not os.path.isdir(job.directory):

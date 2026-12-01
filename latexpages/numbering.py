@@ -10,6 +10,8 @@ from . import tools
 
 __all__ = ['paginate']
 
+ENCODING = 'utf-8'
+
 
 def paginate(config) -> bool:
     """Compute and update start page numbers as instructed in config file."""
@@ -67,8 +69,7 @@ def replace(filename: os.PathLike[str] | str, pattern: re.Pattern[bytes], repl: 
         with open(filename, mode='wb') as out_fd:
             out_fd.write(new)
         return True
-    else:
-        return False
+    return False
 
 
 def write_contents(filename: str, pattern_: str, /, pages, *,
@@ -104,7 +105,7 @@ def write_contents(filename: str, pattern_: str, /, pages, *,
 
 
 def template_contexts(parts, pages, author_extract, title_extract, *,
-                      encoding: str = 'utf-8'):
+                      encoding: str = ENCODING):
     assert len(parts) == len(pages)
     assert author_extract and title_extract
     pat_author = re.compile(author_extract)
@@ -123,7 +124,7 @@ def template_contexts(parts, pages, author_extract, title_extract, *,
 
 
 def write_contents_template(filename: str, pattern_: str, /, template, contexts, *,
-                            encoding: str = 'utf-8',
+                            encoding: str = ENCODING,
                             verbose: bool = True) -> bool:
     if not filename:
         return False
