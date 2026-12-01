@@ -18,7 +18,7 @@ def main() -> None:
                                         ' into a single PDF file')
     parser.add_argument('filename', nargs='?',
                         help='INI file configuring the parts and output options'
-                            f' (default: {INIFILE} in the current directory)')
+                             f' (default: {INIFILE} in the current directory)')
     parser.add_argument('-c', choices=['latexmk', 'texify'], dest='engine',
                         help='use latexmk.pl or texify (default: guess from platform)')
     parser.add_argument('--keep', dest='cleanup', action='store_false',
@@ -44,7 +44,7 @@ def main_paginate() -> None:
                                         ' in compiled parts and contents')
     parser.add_argument('filename', nargs='?',
                         help='INI file configuring the parts and paginate options'
-                            f' (default: {INIFILE} in the current directory)')
+                             f' (default: {INIFILE} in the current directory)')
     parser.add_argument('--version', action='version',
                         version=f'%(prog)s {_version()}')
     args = parser.parse_args_default_filename()
@@ -57,8 +57,8 @@ def main_clean() -> None:
                             description='Lists intermediate files to delete'
                                         ' and deletes them on confirmation.')
     parser.add_argument('filename', nargs='?',
-                        help='INI file configuring the parts and clean options '
-                            f'(default: {INIFILE} in the current directory)')
+                        help='INI file configuring the parts and clean options'
+                             f' (default: {INIFILE} in the current directory)')
     parser.add_argument('--output', dest='clean_output', action='store_true',
                         help='also delete the output directory (overrides INI file)')
     parser.add_argument('--version', action='version',
