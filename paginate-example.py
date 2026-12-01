@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 
-"""Run ``latexpages-paginate``."""
+"""Run ``latexpages.paginate()`` with example."""
 
 import latexpages
 
 
-if __name__ == '__main__':
-    latexpages.paginate('example/latexpages.ini')
+latexpages.paginate('example/latexpages.ini')
