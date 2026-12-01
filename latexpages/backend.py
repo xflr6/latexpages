@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Sequence
 import errno
+import operator
 import os
 import platform
 import re
@@ -32,12 +33,6 @@ else:
     def get_startupinfo():
         """Return None for startupinfo argument of ``subprocess.Popen``."""
         return None
-
-
-def apply(object, args=(), kwargs=None):
-    if kwargs is None:
-        kwargs = {}
-    return object(*args, **kwargs)
 
 
 def compile(filename, *,
@@ -121,7 +116,7 @@ def texify_compile(filename, *,
             subprocess.call(ps2pdf, startupinfo=get_startupinfo())
 
 
-@apply
+@operator.call
 def default_compile(platform=PLATFORM):
     compile_funcs = {'darwin': latexmk_compile,
                      'linux': latexmk_compile,
