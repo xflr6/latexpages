@@ -100,8 +100,8 @@ Check the usage of the ``latexpages`` command:
 .. code:: bash
 
     $ latexpages --help
-    usage: latexpages [-h] [--version] [-c {latexmk,texify}] [--keep]
-                      [--only <part>] [--processes <n>]
+    usage: latexpages [-h] [-c {latexmk,texify}] [--keep] [--only <part>]
+                      [--processes <n>] [--version]
                       [filename]
     
     Compiles and combines LaTeX docs into a single PDF file
@@ -110,13 +110,13 @@ Check the usage of the ``latexpages`` command:
       filename             INI file configuring the parts and output options
                            (default: latexpages.ini in the current directory)
     
-    optional arguments:
+    options:
       -h, --help           show this help message and exit
-      --version            show program's version number and exit
       -c {latexmk,texify}  use latexmk.pl or texify (default: guess from platform)
       --keep               keep combination document(s) and their auxiliary files
       --only <part>        compile the given part without combining
       --processes <n>      number of parallel processes (default: one per core)
+      --version            show program's version number and exit
 
 
 Pagination
@@ -197,11 +197,33 @@ Check the usage of the ``latexpages-paginate`` command:
     Computes and updates start page numbers in compiled parts and contents
     
     positional arguments:
-      filename    INI file configuring the parts and paginate options
-                  (default: latexpages.ini in the current directory)
+      filename    INI file configuring the parts and paginate options (default:
+                  latexpages.ini in the current directory)
     
-    optional arguments:
+    options:
       -h, --help  show this help message and exit
+      --version   show program's version number and exit
+
+
+Cleanup
+-------
+
+Check the usage of the ``latexpages-paginate`` command:
+
+.. code:: bash
+
+    $ latexpages-clean --help
+    usage: latexpages-clean [-h] [--output] [--version] [filename]
+    
+    Lists intermediate files to delete and deletes them on confirmation.
+    
+    positional arguments:
+      filename    INI file configuring the parts and clean options (default:
+                  latexpages.ini in the current directory)
+    
+    options:
+      -h, --help  show this help message and exit
+      --output    also delete the output directory (overrides INI file)
       --version   show program's version number and exit
 
 
