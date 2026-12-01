@@ -41,9 +41,11 @@ def compile(filename, *,
     compile_funcs = {'latexmk': latexmk_compile,
                      'texify': texify_compile,
                      None: default_compile}
-    if engine not in compile_funcs:
-        raise ValueError(f'unknown engine: {engine!r}')
-    compile_funcs[engine](filename, dvips=dvips, view=view, options=options)
+    try:
+        func = compile_funcs[engine]
+    except KeyError:
+        raise ValueError(f'unknown engine: {engine!r}') from None
+    func(filename, dvips=dvips, view=view, options=options)
 
 
 def no_compile(filename, *,
