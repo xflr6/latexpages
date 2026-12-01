@@ -5,4 +5,6 @@
 import latexpages
 
 
-latexpages.make('example/latexpages.ini')
+# Support https://docs.python.org/3/library/multiprocessing.html
+if __name__ == '__main__':
+    latexpages.make('example/latexpages.ini')
