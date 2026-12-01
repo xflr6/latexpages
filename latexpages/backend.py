@@ -70,7 +70,7 @@ def latexmk_compile(filename, *,
             subprocess.call(cmd, startupinfo=STARTUPINFO)
         except OSError as e:
             if e.errno == errno.ENOENT:
-                raise RuntimeError(f'failed to execute {latexmk!r}, '
+                raise RuntimeError(f'failed to execute {cmd!r}, '
                                    'make sure the latexmk executable '
                                    'is on your systems\' path')
             else:
@@ -98,7 +98,7 @@ def texify_compile(filename, *,
             subprocess.call(cmd, **kwargs)
         except OSError as e:
             if e.errno == errno.ENOENT:
-                raise RuntimeError(f'failed to execute {texify!r}, '
+                raise RuntimeError(f'failed to execute {cmd!r}, '
                                    'make sure the MikTeX executables '
                                    'are on your systems\' path')
             else:
