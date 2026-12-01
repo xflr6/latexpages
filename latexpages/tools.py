@@ -48,17 +48,11 @@ def chdir(*paths: os.PathLike[str] | str | None) -> Iterator[str | None]:
     """Change the current working directory, restore on context exit."""
     path_parts: list[os.PathLike[str] | str]
     path_parts = [p if p is not None else '' for p in paths]
-    path = os.path.join(*path_parts)
-    if not path:
+    if not (path := os.path.join(*path_parts)):
         yield None
         return
-
-    oldwd = os.getcwd()
-    os.chdir(path)
-    try:
+    with contextlib.chdir(path):
         yield os.fspath(path)
-    finally:
-        os.chdir(oldwd)
 
 
 def confirm(question: str, *, default: bool = False) -> bool:
