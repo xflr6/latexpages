@@ -208,7 +208,7 @@ Check the usage of the ``latexpages-paginate`` command:
 Cleanup
 -------
 
-Check the usage of the ``latexpages-paginate`` command:
+Check the usage of the ``latexpages-clean`` command:
 
 .. code:: bash
 
