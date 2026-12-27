@@ -2,10 +2,15 @@ Changelog
 =========
 
 
-Version 0.8.1 (in development)
-------------------------------
+Version 0.8.1
+-------------
+
+Fix possible ``UnicodeDecodeError`` in paginagion when reading non-UTF-8
+number of pages subprocess output (e.g. under Windows).
 
 Fix Python version reported in ``--version`` output.
+
+Add ``README.md`` section documenting ```latexpages-clean`` command.
 
 Drop Python 3.10 support.
 
