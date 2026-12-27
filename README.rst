@@ -33,7 +33,7 @@ Installation
 
 This package runs under Python 3.11+, use pip_ to install:
 
-.. code:: bash
+.. code:: shell
 
     $ pip install latexpages
 
@@ -84,7 +84,7 @@ The following will typeset all parts, copy their PDFs to the output directory,
 and combine them into a single PDF. By default, this also creates a 2-up
 version:
 
-.. code:: bash
+.. code:: shell
 
     $ latexpages latexpages.ini
 
@@ -97,7 +97,7 @@ Invocation
 
 Check the usage of the ``latexpages`` command:
 
-.. code:: bash
+.. code:: shell
 
     $ latexpages --help
     usage: latexpages [-h] [-c {latexmk,texify}] [--keep] [--only <part>]
@@ -126,7 +126,7 @@ The following command goes trough all main documents and **updates the page
 number** in the first ``\setcounter{page}{<number>}`` line of the source
 according to the page count of the preceding documents' compiled PDFs.
 
-.. code:: bash
+.. code:: shell
 
     $ latexpages-paginate latexpages.ini
 
@@ -189,7 +189,7 @@ the `regular expression`_ in the ``replace`` option.
 
 Check the usage of the ``latexpages-paginate`` command:
 
-.. code:: bash
+.. code:: shell
 
     $ latexpages-paginate --help
     usage: latexpages-paginate [-h] [--version] [filename]
@@ -210,7 +210,7 @@ Cleanup
 
 Check the usage of the ``latexpages-clean`` command:
 
-.. code:: bash
+.. code:: shell
 
     $ latexpages-clean --help
     usage: latexpages-clean [-h] [--output] [--version] [filename]
